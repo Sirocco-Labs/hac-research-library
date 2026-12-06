@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="page-head">
+  <div class="wrap">
+    <h1>About this concept</h1>
+    <p class="lead">Sirocco Labs built this working demo for the Housing Assistance Council’s website RFP. It shows how a research library on a redesigned ruralhome.org could help people find HAC’s work.</p>
+  </div>
+</div>
+<div class="wrap prose">
+  <h2>What’s real and what isn’t</h2>
+  <ul>
+    <li>The {{ total }} publications are HAC’s own, from {{ first_year }} to {{ last_year }}. Titles, dates, PDF files and links come from ruralhome.org, and every download goes to HAC’s live site.</li>
+    <li>The dates are the ones ruralhome.org shows. Some older fact sheets show the date they were added to the website.</li>
+    <li>We wrote the one- or two-sentence summaries for this demo. HAC staff would review or replace them.</li>
+    <li>The topics, types and audiences are our proposed way to organize the library. We would agree on them with HAC staff during discovery.</li>
+    <li>The request form is a demo. Nothing you type is sent or saved.</li>
+    <li>This is not an official HAC website, and HAC has not reviewed it.</li>
+  </ul>
+
+  <h2>What we noticed on today’s site</h2>
+  <p>Today, ruralhome.org groups publications by HAC department and files them under 107 categories and 558 tags. Many links to PDFs don’t say how big the file is, and some are over 20 MB. This concept tests three fixes: one place to search, a short list of plain-language topics, and file details you can see before you download.</p>
+
+  <h2>How it would work in WordPress</h2>
+  <p>In the full build, each publication is a “Publication” entry in WordPress. Staff fill in a short form and the site does the rest.</p>
+  <div class="table-wrap">
+    <table>
+      <caption class="vh">How each part of this demo maps to WordPress</caption>
+      <thead><tr><th scope="col">In this demo</th><th scope="col">In WordPress</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Title, summary and date</th><td>Fields on a Publication post type</td></tr>
+        <tr><th scope="row">Type, topic and audience</th><td>Three taxonomies with fixed lists, so terms stay consistent</td></tr>
+        <tr><th scope="row">Language</th><td>A field that also sets the page language for screen readers</td></tr>
+        <tr><th scope="row">PDF and file size</th><td>The media library, with the size read automatically</td></tr>
+        <tr><th scope="row">Related publications</th><td>Chosen automatically by shared topics, with an option to pick them by hand</td></tr>
+        <tr><th scope="row">Search and filters</th><td>SearchWP, which also searches the text inside PDFs, with a filter for each taxonomy</td></tr>
+        <tr><th scope="row">Accessible format requests</th><td>A form that emails HAC staff</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>How staff would add a publication</h2>
+  <ol>
+    <li>Choose <strong>Add publication</strong> in WordPress.</li>
+    <li>Upload the PDF. WordPress records its size and warns if the file isn’t tagged for accessibility.</li>
+    <li>Write a one- or two-sentence summary in plain language.</li>
+    <li>Choose a type, one to three topics and who it’s written for.</li>
+    <li>Publish. It shows up in search, on its topic pages and in the newest list right away.</li>
+  </ol>
+
+  <h2>Privacy and security</h2>
+  <ul>
+    <li>No cookies, analytics or tracking of any kind.</li>
+    <li>Fonts and code come from this site, so your browser doesn’t contact any other company while you browse.</li>
+    <li>A Content Security Policy allows scripts and styles from this site only.</li>
+    <li>It is a static site with no database and no logins, which leaves very little to attack.</li>
+    <li>The WordPress site would add managed hosting with a web application firewall, security headers, two-factor sign-in for staff and automatic updates. Our proposal covers this in its security plan.</li>
+  </ul>
+
+  <h2>Built with</h2>
+  <ul>
+    <li>Python and Jinja2, which build every page from one data file</li>
+    <li>MiniSearch for instant search in your browser (MIT License)</li>
+    <li>Oswald and Montserrat typefaces, hosted on this site (SIL Open Font License)</li>
+    <li>axe-core and Playwright for automated accessibility tests</li>
+    <li>GitHub Pages for hosting. <a href="{{ repo }}">The source code is public on GitHub.</a></li>
+  </ul>
+
+  <h2>Who made it</h2>
+  <p>Sirocco Labs is a Minnesota web studio that designs and builds accessible websites and apps for public agencies and nonprofits. Email <a href="mailto:{{ email }}">{{ email }}</a>.</p>
+</div>
+{% endblock %}

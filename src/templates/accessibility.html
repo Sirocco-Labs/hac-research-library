@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="page-head">
+  <div class="wrap">
+    <h1>Accessibility</h1>
+    <p class="lead">We designed this concept to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at Level AA, the standard in HAC’s RFP. This page explains what we built in, how we tested it, what we haven’t tested yet and how to report a problem.</p>
+  </div>
+</div>
+<div class="wrap prose">
+  <h2>What we built in</h2>
+  <ul>
+    <li>Everything works with a keyboard alone, and a navy and gold outline shows where you are.</li>
+    <li>Every page starts with a “Skip to main content” link.</li>
+    <li>Text and controls meet WCAG contrast ratios, using colors from HAC’s current palette.</li>
+    <li>Pages reflow to one column at 320 pixels wide and stay usable at 400 percent zoom.</li>
+    <li>Screen readers hear the number of results each time a search or filter changes them.</li>
+    <li>Filters are real checkboxes, grouped under clear headings.</li>
+    <li>Form errors are listed at the top of the form and next to each field, and focus moves to the list.</li>
+    <li>Spanish titles and summaries are marked as Spanish, so screen readers pronounce them correctly.</li>
+    <li>Every download shows its file type and size first, with a warning for files over 5 MB.</li>
+    <li>The only animation is the illustration on the home page, and it stays still if your device asks for reduced motion.</li>
+    <li>Windows contrast themes (forced colors) keep outlines, buttons and focus visible.</li>
+    <li>Click and tap targets are at least 24 by 24 pixels.</li>
+  </ul>
+
+  <h2>How we tested it</h2>
+  <p>Last checked in December 2026.</p>
+  <ul>
+    <li>Automated axe-core checks for WCAG 2.0, 2.1 and 2.2 Level A and AA on every kind of page, at desktop and phone sizes.</li>
+    <li>Automated keyboard tests of the skip link, search, filters, page buttons and the request form.</li>
+    <li>Reflow at 320 pixels wide on every kind of page, plus a check that no page loads anything from another website.</li>
+    <li>Contrast checks of every text, border and focus color.</li>
+  </ul>
+  <p>These checks run on every change through GitHub Actions. If one fails, the change doesn’t go live. You can <a href="{{ repo }}/blob/main/tests/test_site.py">read the tests on GitHub</a>.</p>
+
+  <h2>What we haven’t tested yet</h2>
+  <p>Automated tools find only some problems. On a real project, before launch, we would also:</p>
+  <ul>
+    <li>test with screen readers: NVDA and JAWS on Windows, VoiceOver on Mac and iPhone, and TalkBack on Android</li>
+    <li>run sessions with people who use assistive technology, as our proposal describes</li>
+    <li>check HAC’s PDFs. The PDFs linked here are HAC’s original files, and many aren’t tagged for accessibility. Our proposal includes a plan for them.</li>
+  </ul>
+
+  <h2>Report a problem</h2>
+  <p>If something on this site doesn’t work for you, email <a href="mailto:{{ email }}">{{ email }}</a>. Tell us the page address and what happened. We aim to reply within two business days.</p>
+</div>
+{% endblock %}

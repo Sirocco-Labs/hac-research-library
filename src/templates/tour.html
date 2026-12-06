@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% set big = by_id[15136] %}
+{% set heirs = by_id[27826] %}
+{% block main %}
+<div class="page-head">
+  <div class="wrap">
+    <h1>Try it</h1>
+    <p class="lead">Six short tasks show what this library does differently. Each takes less than a minute.</p>
+  </div>
+</div>
+<div class="wrap narrow">
+  <ol class="tasks">
+    <li>
+      <h2>Search as you type</h2>
+      <p>Type <kbd>section 515</kbd> into the search box. Results update as you type, matching words are highlighted, and screen readers hear how many results there are.</p>
+      <p><a href="../library/?q=section+515">Search for Section 515</a></p>
+    </li>
+    <li>
+      <h2>Find Spanish resources</h2>
+      <p>Under <strong>Language</strong>, choose <span lang="es">Español</span> to see USDA program fact sheets in Spanish. Each one links to its English version.</p>
+      <p><a href="../library/?lang=es">Show publications in Spanish</a></p>
+    </li>
+    <li>
+      <h2>Check a file before you download it</h2>
+      <p>The executive summary of <cite>{{ big.title }}</cite> is a {{ big.size }} PDF. Its page tells you that before you start a long download.</p>
+      <p><a href="../{{ big.url }}">Open that publication</a></p>
+    </li>
+    <li>
+      <h2>Use only your keyboard</h2>
+      <p>Press <kbd>Tab</kbd> to move through a page. The navy and gold outline always shows where you are. Press <kbd>Space</kbd> to tick a filter and <kbd>Enter</kbd> to open a result.</p>
+      <p><a href="../library/">Go to the library</a></p>
+    </li>
+    <li>
+      <h2>Ask for an accessible format</h2>
+      <p>On any publication, open <strong>Request an accessible format</strong> and send the form empty. The errors are listed at the top of the form and next to each field. Nothing is sent.</p>
+      <p><a href="../{{ heirs.url }}#request-heading">Try the form</a></p>
+    </li>
+    <li>
+      <h2>Zoom in</h2>
+      <p>Zoom your browser to 400 percent, or make the window narrow. The page becomes one column, and nothing is cut off or needs sideways scrolling.</p>
+    </li>
+  </ol>
+</div>
+{% endblock %}

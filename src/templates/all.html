@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% from "_macros.html" import result %}
+{% block main %}
+<div class="page-head">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../">Library</a></li></ol></nav>
+    <h1>All publications</h1>
+    <p class="lead">All {{ total }} publications in one list, newest first and grouped by year. This page works without JavaScript.</p>
+    <nav class="year-nav" aria-label="Jump to a year">
+      <ul>{% for y in years %}<li><a href="#y{{ y }}">{{ y }}</a></li>{% endfor %}</ul>
+    </nav>
+  </div>
+</div>
+<div class="wrap narrow">
+  {% for y in years %}
+  <section class="year" aria-labelledby="y{{ y }}">
+    <h2 id="y{{ y }}">{{ y }} <span class="count">{{ by_year[y]|length }}<span class="vh"> publications</span></span></h2>
+    <ol class="catalog compact">
+      {% for p in by_year[y] %}{{ result(p, root, compact=True) }}{% endfor %}
+    </ol>
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}

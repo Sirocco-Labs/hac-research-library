@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon, result %}
+{% block main %}
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <h1 id="hero-title">Find rural housing research, data and guides</h1>
+      <p class="lead">Search {{ total }} Housing Assistance Council publications from {{ first_year }} to {{ last_year }}, from research briefs to program fact sheets.</p>
+      <form class="search" action="library/" method="get" role="search">
+        <label for="home-q">Search the library</label>
+        <input type="search" id="home-q" name="q" autocomplete="off" aria-describedby="home-q-hint">
+        <button class="button" type="submit">{{ icon("search") }}Search</button>
+        <p class="hint" id="home-q-hint">Try a program, place or topic, like Section 515 or colonias.</p>
+      </form>
+      <p class="starters-label" id="starters-label">Or start with</p>
+      <ul class="starters" aria-labelledby="starters-label">
+        <li><a href="library/?q=section+502">Section 502 home loans</a></li>
+        <li><a href="topics/{{ topic_slug.homelessness }}/">Rural homelessness</a></li>
+        <li><a href="topics/{{ topic_slug.heirs }}/">Heirs’ property</a></li>
+        <li><a href="topics/{{ topic_slug.farmworkers }}/">Farmworker housing</a></li>
+        <li><a href="library/?type=data">Data and infographics</a></li>
+        <li><a href="library/?lang=es" lang="es">En español</a></li>
+      </ul>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 560 400" preserveAspectRatio="xMidYMid slice" focusable="false">
+        <rect width="560" height="400" fill="#CFE8F2"/>
+        <circle cx="128" cy="92" r="36" fill="#F2B92A"/>
+        <rect y="170" width="560" height="230" fill="#E4EFD8"/>
+        <g class="rows" fill="none" stroke-width="3" stroke-linecap="round">
+          {% for x in range(-470, 1131, 80) %}
+          <path d="M332 170 L{{ x }} 400" pathLength="1" stroke="{{ '#8FB469' if loop.index is odd else '#6AB7D1' }}"/>
+          {% endfor %}
+        </g>
+        <path d="M0 170h560" stroke="#034564" stroke-width="2"/>
+        <path d="M317 171v-21l15-13 15 13v21z" fill="#034564"/>
+        <path d="M328 171v-9h8v9z" fill="#F2B92A"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="wrap block" aria-labelledby="paths-title">
+  <h2 id="paths-title">Start with what you need</h2>
+  <div class="paths">
+    <div class="path">
+      <h3>I work at a housing organization</h3>
+      <p>Guides, toolkits and fact sheets for planning, funding, building and managing rural housing.</p>
+      <p><a href="library/?aud=orgs">Browse {{ aud_counts.orgs }} publications for housing organizations</a></p>
+    </div>
+    <div class="path">
+      <h3>I research or write about rural America</h3>
+      <p>Reports, briefs and data on poverty, population, homeownership and rental housing.</p>
+      <p><a href="library/?aud=policy">Browse {{ aud_counts.policy }} publications for researchers and policymakers</a></p>
+    </div>
+    <div class="path">
+      <h3>I need help with my own home</h3>
+      <p>Plain-language fact sheets on USDA home loans, repair grants and rental help, some in Spanish.</p>
+      <p><a href="library/?aud=people">Browse {{ aud_counts.people }} publications for individuals and families</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap block" aria-labelledby="new-title">
+  <div class="section-head">
+    <h2 id="new-title">New from HAC</h2>
+    <p><a href="library/">See all {{ total }} publications</a></p>
+  </div>
+  <ol class="catalog">
+    {% for p in newest %}{{ result(p, root) }}{% endfor %}
+  </ol>
+</section>
+
+<div class="wrap block browse">
+  <section aria-labelledby="types-title">
+    <h2 id="types-title">Browse by type</h2>
+    <ul class="browse-list">
+      {% for key, names in types.items() %}
+      <li><a href="library/?type={{ key }}">{{ icon(key) }}<span>{{ names[1] }}</span></a> <span class="count">{{ type_counts[key] }}<span class="vh"> publications</span></span></li>
+      {% endfor %}
+    </ul>
+  </section>
+  <section aria-labelledby="topics-title">
+    <h2 id="topics-title">Browse by topic</h2>
+    <ul class="browse-list">
+      {% for key in topic_list %}
+      <li><a href="topics/{{ topic_slug[key] }}/"><span>{{ topics[key] }}</span></a> <span class="count">{{ topic_counts[key] }}<span class="vh"> publications</span></span></li>
+      {% endfor %}
+    </ul>
+    <p><a href="topics/">See all {{ topics|length }} topics</a></p>
+  </section>
+</div>
+
+<section class="band" aria-labelledby="concept-title">
+  <div class="wrap">
+    <h2 id="concept-title">Built from HAC’s real publication list</h2>
+    <p>Sirocco Labs made this working demo to show how a research library on a redesigned ruralhome.org could work: one place to search, a short list of plain-language topics, and file sizes you can see before you download.</p>
+    <p><a href="try-it/">Take the two-minute tour</a> or <a href="about/">read how it would work in WordPress</a>.</p>
+  </div>
+</section>
+{% endblock %}

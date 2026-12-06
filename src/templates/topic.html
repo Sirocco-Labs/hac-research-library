@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% from "_macros.html" import result %}
+{% block main %}
+<div class="page-head">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../">Topics</a></li></ol></nav>
+    <h1>{{ label }}</h1>
+    <p class="lead">{{ items|length }} {{ "publication" if items|length == 1 else "publications" }}, newest first. <a href="../../library/?topic={{ key }}">Search and filter within this topic</a>.</p>
+  </div>
+</div>
+<div class="wrap narrow">
+  <h2 class="vh">Publications</h2>
+  <ol class="catalog">
+    {% for p in items %}{{ result(p, root) }}{% endfor %}
+  </ol>
+</div>
+{% endblock %}

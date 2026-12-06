@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" data-root="{{ root }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex, nofollow">
+<title>{% if title %}{{ title }} | {% endif %}Rural Housing Research Library (concept)</title>
+<meta name="description" content="{{ description }}">
+<link rel="preload" href="{{ root }}assets/fonts/oswald-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ root }}assets/fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ root }}assets/css/site.css?v={{ version }}">
+<link rel="icon" href="{{ root }}assets/img/mark.svg" type="image/svg+xml">
+<script src="{{ root }}assets/js/site.js?v={{ version }}" defer></script>
+{% block scripts %}{% endblock %}
+</head>
+<body>
+{% include "_sprite.html" %}
+<a class="skip" href="#main">Skip to main content</a>
+<div class="concept on-dark">
+  <div class="wrap">
+    <p><strong>Concept demo.</strong> Built by Sirocco Labs for the Housing Assistance Council’s website RFP. This is not an official HAC website.</p>
+    <p><a href="https://ruralhome.org/">Go to ruralhome.org</a></p>
+  </div>
+</div>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="{{ home }}"{% if page == "home" %} aria-current="page"{% endif %}>
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect width="40" height="40" rx="7" fill="#034564"/><path d="M9.5 21.5 20 12l10.5 9.5V31h-21z" fill="#F2B92A"/><path d="M17.5 31v-6h5v6z" fill="#034564"/><path d="M3 35.5c9-4 25-4 34 0" fill="none" stroke="#8FB469" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <span>Rural Housing Research Library<small>A concept for ruralhome.org</small></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+        {% for key, label, href in nav %}
+        <li><a href="{{ root }}{{ href }}"{% if page == key %} aria-current="page"{% endif %}>{{ label }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+{% block main %}{% endblock %}
+</main>
+<footer class="site-footer on-dark">
+  <div class="wrap">
+    <div>
+      <p class="footer-title">Rural Housing Research Library</p>
+      <p>A concept by Sirocco Labs for the Housing Assistance Council’s website redesign RFP, December 2026. It is not an official HAC website. For HAC’s publications, go to <a href="https://ruralhome.org/">ruralhome.org</a>.</p>
+      <p>Publication titles, dates and files belong to the Housing Assistance Council. The summaries were written by Sirocco Labs.</p>
+    </div>
+    <div>
+      <h2 class="footer-title">Help with this demo</h2>
+      <p>Questions, or something not working for you? Email <a href="mailto:{{ email }}">{{ email }}</a>.</p>
+      <ul class="footer-links">
+        <li><a href="{{ root }}about/">About this concept</a></li>
+        <li><a href="{{ root }}accessibility/">Accessibility</a></li>
+        <li><a href="{{ root }}library/all/">All publications in one list</a></li>
+        <li><a href="{{ repo }}">Source code on GitHub</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

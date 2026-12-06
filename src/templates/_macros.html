@@ -1,0 +1,15 @@
+{% macro icon(name, cls="icon") -%}
+<svg class="{{ cls }}" aria-hidden="true" focusable="false"><use href="#i-{{ name }}"></use></svg>
+{%- endmacro %}
+
+{# One publication in a list. library.js builds the same markup for search results. #}
+{% macro result(p, root, compact=False) -%}
+<li>
+  <p class="type">{{ icon(p.type) }}{{ p.type_label }}</p>
+  <h3{% if p.lang != "en" %} lang="{{ p.lang }}"{% endif %}><a href="{{ root }}{{ p.url }}">{{ p.title }}</a></h3>
+  {% if not compact %}
+  <p class="summary"{% if p.lang != "en" %} lang="{{ p.lang }}"{% endif %}>{{ p.summary }}</p>
+  {% endif %}
+  <p class="meta"><span><span class="vh">Published </span>{{ p.date_text }}</span>{% if not compact %}<span><span class="vh">Topics: </span>{{ p.topic_text }}</span>{% endif %}{% if p.lang == "es" %}<span lang="es">En español</span>{% endif %}{% if p.file_chip %}<span class="chip">{{ p.file_chip }}</span>{% endif %}</p>
+</li>
+{%- endmacro %}

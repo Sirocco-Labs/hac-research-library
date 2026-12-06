@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="page-head">
+  <div class="wrap">
+    <h1>Topics</h1>
+    <p class="lead">Twenty plain-language topics replace the 107 categories and 558 tags on today’s ruralhome.org. Every publication has one to three topics.</p>
+  </div>
+</div>
+<div class="wrap">
+  <ul class="topic-grid">
+    {% for key in topic_order %}
+    <li><a href="{{ topic_slug[key] }}/">{{ topics[key] }}</a> <span class="count">{{ topic_counts[key] }}<span class="vh"> publications</span></span></li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

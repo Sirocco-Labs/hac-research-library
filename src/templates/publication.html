@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon %}
+{% set lang_attr = ' lang="' ~ p.lang ~ '"' if p.lang != "en" else "" %}
+{% block main %}
+<div class="page-head pub-head">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../">Library</a></li>
+        <li>{{ icon("chevron") }}<a href="../?type={{ p.type }}">{{ types[p.type][1] }}</a></li>
+      </ol>
+    </nav>
+    <p class="type">{{ icon(p.type) }}{{ p.type_label }}</p>
+    <h1{{ lang_attr|safe }}>{{ p.title }}</h1>
+    <p class="lead"{{ lang_attr|safe }}>{{ p.summary }}</p>
+    <div class="actions">
+      {% if p.pdf_url %}
+      <a class="button" href="{{ p.pdf_url }}">{{ icon("download") }}Download the {{ (p.pdf_label or "PDF")|lower if p.pdf_label else "PDF" }} <span class="button-meta">({{ "PDF, " if p.pdf_label }}{{ p.size }})</span></a>
+      {% endif %}
+      <a class="button{% if p.pdf_url %} button-secondary{% endif %}" href="{{ p.hac_url }}">Read it on ruralhome.org</a>
+    </div>
+    {% if p.large %}
+    <p class="file-note">{{ icon("alert") }}<span>This is a large file ({{ p.size }}). It may take several minutes to download on a slow or mobile connection.</span></p>
+    {% endif %}
+    {% if p.pair_pub %}
+    <p class="pair"><a href="../{{ p.pair_pub.slug }}/" hreflang="{{ p.pair_pub.lang }}" lang="{{ p.pair_pub.lang }}">{{ "Lea esta hoja informativa en español" if p.pair_pub.lang == "es" else "Read this fact sheet in English" }}</a></p>
+    {% endif %}
+    {% if p.es_version %}
+    <p class="pair">A Spanish version is available. <a href="{{ p.hac_url }}">Find it on ruralhome.org</a>.</p>
+    {% endif %}
+  </div>
+</div>
+
+<div class="wrap">
+  <h2 class="vh" id="facts-heading">At a glance</h2>
+  <dl class="facts">
+    <div><dt>Published</dt><dd><time datetime="{{ p.date }}">{{ p.date_text }}</time></dd></div>
+    <div><dt>Type</dt><dd><a href="../?type={{ p.type }}">{{ p.type_label }}</a></dd></div>
+    <div><dt>{{ "Topic" if p.topic_list|length == 1 else "Topics" }}</dt><dd><ul class="plain">{% for t in p.topic_list %}<li><a href="../../topics/{{ t.slug }}/">{{ t.label }}</a></li>{% endfor %}</ul></dd></div>
+    <div><dt>Written for</dt><dd><ul class="plain">{% for a in p.audiences %}<li>{{ auds[a] }}</li>{% endfor %}</ul></dd></div>
+    <div><dt>Language</dt><dd{{ lang_attr|safe }}>{{ "Español" if p.lang == "es" else "English" }}</dd></div>
+    {% if p.place %}<div><dt>Place</dt><dd>{{ p.place }}</dd></div>{% endif %}
+    <div><dt>File</dt><dd>{{ p.file_chip if p.file_chip else "Web page on ruralhome.org" }}</dd></div>
+  </dl>
+
+  <div class="pub-body">
+    <div class="pub-main">
+      <section class="request" aria-labelledby="request-heading">
+        <h2 id="request-heading">Need this in another format?</h2>
+        <p>If this file doesn’t work with your screen reader or device, HAC staff could send it another way, such as large print, a Word file or audio.</p>
+        <details class="js-only">
+          <summary>{{ icon("chevron") }}Request an accessible format</summary>
+          <div class="details-body">
+            <p class="demo-note"><strong>Demo form.</strong> Nothing you enter is sent or saved.</p>
+            <div class="error-summary" id="error-summary" tabindex="-1" hidden>
+              <div role="alert">
+                <h3 id="error-summary-title">There is a problem</h3>
+                <ul id="error-list"></ul>
+              </div>
+            </div>
+            <form id="request-form" novalidate>
+              <div class="field">
+                <label for="r-name">Your name</label>
+                <p class="error" id="r-name-error" hidden></p>
+                <input class="input" type="text" id="r-name" name="name" autocomplete="name">
+              </div>
+              <div class="field">
+                <label for="r-email">Email address</label>
+                <p class="hint" id="r-email-hint">HAC would use this only to send you the file.</p>
+                <p class="error" id="r-email-error" hidden></p>
+                <input class="input" type="email" id="r-email" name="email" autocomplete="email" spellcheck="false" aria-describedby="r-email-hint">
+              </div>
+              <fieldset class="field" id="r-format" aria-describedby="r-format-hint">
+                <legend>Format you need</legend>
+                <p class="hint" id="r-format-hint">Choose one.</p>
+                <p class="error" id="r-format-error" hidden></p>
+                {% for value, label in [("large-print", "Large print"), ("word", "Word document"), ("text", "Plain text"), ("audio", "Audio recording"), ("braille", "Braille"), ("other", "Something else")] %}
+                <div class="check radio"><input type="radio" id="r-format-{{ loop.index }}" name="format" value="{{ value }}"><label for="r-format-{{ loop.index }}">{{ label }}</label></div>
+                {% endfor %}
+              </fieldset>
+              <div class="field">
+                <label for="r-notes">Anything else HAC should know? (optional)</label>
+                <p class="error" id="r-notes-error" hidden></p>
+                <textarea class="input" id="r-notes" name="notes" rows="3"></textarea>
+              </div>
+              <button class="button" type="submit">Send request</button>
+            </form>
+            <div class="done" id="request-done" tabindex="-1" hidden>
+              <h3>{{ icon("check") }}Request ready</h3>
+              <p>On the live site, HAC staff would get your request for a <span data-format>new</span> version of this publication and reply by email. This demo didn’t send anything.</p>
+              <button type="button" class="button button-secondary" id="request-again">Start a new request</button>
+            </div>
+          </div>
+        </details>
+        <p class="no-js-only notice">The request form in this demo needs JavaScript. On the live site, it would work without it.</p>
+      </section>
+
+      <section class="cite" aria-labelledby="cite-heading">
+        <h2 id="cite-heading">Cite this publication</h2>
+        <p class="citation" id="citation">Housing Assistance Council. ({{ p.year }}, {{ p.month_day }}). <cite{{ lang_attr|safe }}>{{ p.title }}</cite>. {{ p.hac_url }}</p>
+        <p class="js-only copy-row"><button type="button" class="button button-secondary" data-copy="citation">Copy citation</button> <span class="copy-status" role="status"></span></p>
+      </section>
+    </div>
+
+    {% if p.related %}
+    <aside class="related" aria-labelledby="related-heading">
+      <h2 id="related-heading">Related publications</h2>
+      <ul>
+        {% for r in p.related %}
+        <li>
+          <p class="type">{{ icon(r.type) }}{{ r.type_label }}</p>
+          <a href="../{{ r.slug }}/"{% if r.lang != "en" %} lang="{{ r.lang }}"{% endif %}>{{ r.title }}</a>
+          <p class="meta">{{ r.date_text }}</p>
+        </li>
+        {% endfor %}
+      </ul>
+    </aside>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

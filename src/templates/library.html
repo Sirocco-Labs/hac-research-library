@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon, result %}
+{% block scripts %}
+<script src="{{ root }}assets/js/vendor/minisearch.js?v={{ version }}" defer></script>
+<script src="{{ root }}assets/js/library.js?v={{ version }}" defer></script>
+{% endblock %}
+{% block main %}
+<div class="page-head">
+  <div class="wrap">
+    <h1>Library</h1>
+    <p class="lead">Search and filter {{ total }} HAC publications from {{ first_year }} to {{ last_year }}.</p>
+    <form class="search" id="library-search" action="./" method="get" role="search">
+      <label for="q">Search titles, summaries and topics</label>
+      <input type="search" id="q" name="q" autocomplete="off" aria-describedby="q-hint">
+      <button class="button" type="submit">{{ icon("search") }}Search</button>
+      <p class="hint" id="q-hint">Results update as you type. The full WordPress build would also search the text inside PDFs.</p>
+    </form>
+  </div>
+</div>
+
+<div class="wrap library" id="library">
+  <div class="filter-col js-only">
+    <button type="button" class="button button-secondary filters-toggle" id="filters-toggle" aria-expanded="false" aria-controls="filter-panel">{{ icon("filter") }}Filters<span id="filters-count"></span></button>
+    <form class="filter-panel" id="filter-panel" aria-labelledby="filters-title">
+      <h2 id="filters-title" class="filters-title">Filter results</h2>
+      {% for g in groups %}
+      <fieldset id="fs-{{ g.key }}">
+        <legend>{{ g.label }}</legend>
+        {% for o in g.options %}
+        <div class="check{% if loop.index > g.show %} more{% endif %}">
+          <input type="checkbox" id="f-{{ g.key }}-{{ o.value }}" name="{{ g.key }}" value="{{ o.value }}">
+          <label for="f-{{ g.key }}-{{ o.value }}"><span{% if o.get("lang", "en") != "en" %} lang="{{ o.lang }}"{% endif %}>{{ o.label }}</span> <span class="count">({{ o.count }})</span></label>
+        </div>
+        {% endfor %}
+        {% if g.options|length > g.show %}
+        <button type="button" class="link-button more-toggle" aria-expanded="false" data-more="fs-{{ g.key }}" data-label-more="Show all {{ g.options|length }} topics" data-label-less="Show fewer topics">Show all {{ g.options|length }} topics</button>
+        {% endif %}
+      </fieldset>
+      {% endfor %}
+      <button type="button" class="button show-results" id="show-results">Show results</button>
+    </form>
+  </div>
+
+  <section class="results-col" aria-labelledby="results-heading">
+    <div class="results-head">
+      <div>
+        <h2 id="results-heading" tabindex="-1">{{ total }} publications</h2>
+        <p class="range" id="results-range">Showing 1 to {{ per_page }}. Sorted by newest first.</p>
+      </div>
+      <div class="sort js-only">
+        <label for="sort">Sort by</label>
+        <select id="sort" name="sort">
+          <option value="relevance">Best match</option>
+          <option value="newest">Newest first</option>
+          <option value="oldest">Oldest first</option>
+          <option value="title">Title, A to Z</option>
+        </select>
+      </div>
+    </div>
+    <div id="active-filters" class="active-filters"></div>
+    <p id="results-note" class="results-note" hidden></p>
+    <ol class="catalog" id="results">
+      {% for p in first %}{{ result(p, root) }}{% endfor %}
+    </ol>
+    <div id="empty" class="empty" hidden>
+      <p class="empty-title">No publications match.</p>
+      <p>Try fewer or different words, check the spelling, or remove a filter.</p>
+      <button type="button" class="button button-secondary" data-clear>Clear search and filters</button>
+    </div>
+    <nav class="pager" id="pager" aria-label="Result pages" hidden></nav>
+    <p class="no-js-only notice">Search and filters need JavaScript. You can still <a href="all/">see all {{ total }} publications in one list</a> or <a href="../topics/">browse by topic</a>.</p>
+    <p id="status" class="vh" role="status"></p>
+  </section>
+</div>
+{% endblock %}

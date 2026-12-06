@@ -1,0 +1,19 @@
+{
+  "name": "hac-research-library",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Accessible research library concept for the Housing Assistance Council RFP, by Sirocco Labs.",
+  "license": "MIT",
+  "scripts": {
+    "build": "python3 build.py",
+    "test": "python3 tests/test_site.py"
+  },
+  "dependencies": {
+    "@fontsource-variable/montserrat": "^5.2.0",
+    "@fontsource-variable/oswald": "^5.2.0",
+    "minisearch": "^7.1.0"
+  },
+  "devDependencies": {
+    "axe-core": "^4.10.0"
+  }
+}
